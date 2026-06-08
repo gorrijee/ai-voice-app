@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Voice Generator</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+            background: #f4f4f4;
+        }
+
+        textarea {
+            width: 60%;
+            height: 120px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        #status {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>AI Voice Generator</h1>
+
+<textarea id="text" placeholder="Type something..."></textarea>
+<br>
+
+<button onclick="generateVoice()">Generate Voice</button>
+<button onclick="downloadAudio()">Download MP3</button>
+
+<p id="status"></p>
+
+<script>
+async function generateVoice() {
+    let text = document.getElementById("text").value;
+
+    document.getElementById("status").innerText = "Generating...";
+
+    let res = await fetch(`http://127.0.0.1:8000/speak?text=${text}`);
+    let data = await res.json();
+
+    document.getElementById("status").innerText =
+        "Voice generated: " + data.audio;
+}
+
+function downloadAudio() {
+    window.open("http://127.0.0.1:8000/download");
+
+}
+</script>
+
+</body>
+</html>
